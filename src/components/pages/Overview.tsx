@@ -108,7 +108,7 @@ export function Overview() {
             </div>
           )
         })}
-        <div className="mt-[250px] mb-[200px] text-4xl text-center">
+        <div className="mt-[250px] pb-[200px] text-4xl text-center">
           (̿▀̿‿ ̿▀̿ ̿)
           <br />
           <span className="text-lg italic block mt-6">Geschafft!</span>
@@ -128,7 +128,9 @@ export function Overview() {
               <button
                 className="hover:underline hover:text-red-500"
                 onClick={() => {
-                  const res = confirm('Fortschritt unwiderruflich zurücksetzen?')
+                  const res = confirm(
+                    'Fortschritt unwiderruflich zurücksetzen?',
+                  )
                   if (res) {
                     clearUserData()
                     sessionStorage.setItem(OVERVIEW_SCROLL_KEY, '0')
