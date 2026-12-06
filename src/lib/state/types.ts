@@ -2,23 +2,12 @@ import type { ReactNode } from 'react'
 
 export interface USER_DATA_ALWAYS_KEEP_COMPATIBLE {
   solved: number[]
-  studyData?: STUDY_DATA_ALWAYS_KEEP_COMPATIBLE
-}
-
-export interface STUDY_DATA_ALWAYS_KEEP_COMPATIBLE {
-  groupId?: string
-  participantId?: string
-  consentedAt?: number
-  needPretest?: boolean
-  pretestAt?: number
-  posttestAt?: number
 }
 
 export interface CoreState {
   page: Page
   ui: Ui
   quest: Quest
-  study: Study
 }
 
 interface Ui {
@@ -39,10 +28,6 @@ interface Quest {
   id: number
 }
 
-interface Study {
-  group?: string
-}
-
 export interface QuestResult {
   kind: 'success' | 'fail' | 'error'
   expression: string
@@ -61,18 +46,7 @@ export interface CoreRef {
   state: CoreState
 }
 
-type Page =
-  | 'none'
-  | 'quest'
-  | 'overview'
-  | 'test'
-  | 'suite'
-  | 'consent'
-  | 'group-select'
-  | 'pretest'
-  | 'posttest'
-  | 'control-wait'
-  | 'control-posttest'
+type Page = 'none' | 'quest' | 'overview' | 'test' | 'suite'
 
 export interface QuestData {
   id: number

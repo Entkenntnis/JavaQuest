@@ -5,11 +5,6 @@ import { Quest } from './pages/Quest'
 import { Overview } from './pages/Overview'
 import { Test } from './pages/Test'
 import { Suite } from './pages/Suite'
-import { Consent } from './pages/Consent'
-import { GroupSelect } from './pages/GroupSelect'
-import { Pretest } from './pages/Pretest'
-import { Posttest } from './pages/Posttest'
-import { ControlWait } from './pages/ControlWait'
 
 export function App() {
   const core = useCreateCore()
@@ -52,18 +47,6 @@ export function App() {
       return <Test />
     } else if (core.ws.page == 'suite') {
       return <Suite />
-    } else if (core.ws.page == 'consent') {
-      return <Consent />
-    } else if (core.ws.page == 'group-select') {
-      return <GroupSelect />
-    } else if (core.ws.page == 'pretest') {
-      return <Pretest />
-    } else if (core.ws.page == 'posttest') {
-      return <Posttest />
-    } else if (core.ws.page == 'control-wait') {
-      return <ControlWait />
-    } else if (core.ws.page == 'control-posttest') {
-      return <Posttest variant="control" />
     }
     return null
   }
