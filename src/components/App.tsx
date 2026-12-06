@@ -5,6 +5,8 @@ import { Quest } from './pages/Quest'
 import { Overview } from './pages/Overview'
 import { Test } from './pages/Test'
 import { Suite } from './pages/Suite'
+import { isEmbedded, startHtwBridge } from '../lib/htw'
+import { getUserData, hasHtwSession, setUserData } from '../lib/state/user-data'
 
 export function App() {
   const core = useCreateCore()
@@ -31,6 +33,21 @@ export function App() {
     return () => {
       window.removeEventListener('popstate', handlePopState)
     }
+  }, [core])
+
+  useEffect(() => {
+    if (!isEmbedded()) return
+    if (location.pathname !== '/htw' && !hasHtwSession()) return
+
+    return startHtwBridge((ids) => {
+      const data = getUserData()
+      const merged = [...new Set([...data.solved, ...ids])]
+      setUserData({ solved: merged })
+
+      if (location.pathname === '/htw') {
+        navigate(core, '/')
+      }
+    })
   }, [core])
 
   return <CoreProvider value={core}>{renderPage()}</CoreProvider>

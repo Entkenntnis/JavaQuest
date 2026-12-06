@@ -1,6 +1,7 @@
 import { questsData } from '../content/quests'
 import { submitEvent } from '../events/submit'
 import type { Core } from '../state/core'
+import { beginHtwSession } from '../state/user-data'
 
 export async function navigate(core: Core, url: string) {
   history.pushState(null, '', url)
@@ -15,6 +16,18 @@ export async function hydrate(core: Core) {
   console.log(`-> hydrate path:${path}`)
 
   core.reset()
+
+  if (path == '/htw') {
+    if (window.parent === window) {
+      // not embedded: behave like a normal visit
+      await navigate(core, '/')
+      return
+    }
+
+    beginHtwSession()
+    // stay empty until htw:init arrives, then navigate to '/'
+    return
+  }
 
   if (path.startsWith('/quest-')) {
     const id = parseInt(path.substring(7))
