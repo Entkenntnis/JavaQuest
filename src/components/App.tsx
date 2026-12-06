@@ -39,10 +39,8 @@ export function App() {
     if (!isEmbedded()) return
     if (location.pathname !== '/htw' && !hasHtwSession()) return
 
-    return startHtwBridge((ids) => {
-      const data = getUserData()
-      const merged = [...new Set([...data.solved, ...ids])]
-      setUserData({ solved: merged })
+    return startHtwBridge((solved) => {
+      setUserData({ solved })
 
       if (location.pathname === '/htw') {
         navigate(core, '/')
