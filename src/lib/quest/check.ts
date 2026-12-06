@@ -11,7 +11,7 @@ import { foldConstants } from '../java/fold'
 import { printType, toDisplayType } from '../java/helper/typing'
 import { getUserData, setUserData } from '../state/user-data'
 import { submitEvent } from '../events/submit'
-import { notifyHtwSolved } from '../htw'
+import { notifyHtwAttempt, notifyHtwSolved } from '../htw'
 
 export function check(core: Core) {
   core.mutateWs((ws) => {
@@ -137,4 +137,9 @@ export function check(core: Core) {
       }
     }
   })
+
+  const result = core.ws.ui.questResult
+  if (result && result.kind !== 'success' && list.length > 0) {
+    notifyHtwAttempt(quest.id, result.kind, result.passed, result.total)
+  }
 }

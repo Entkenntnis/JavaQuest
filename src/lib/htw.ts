@@ -1,4 +1,5 @@
 import { hasHtwSession } from './state/user-data'
+import type { HtwAttemptKind } from './state/types'
 
 export function isEmbedded() {
   return window.parent !== window
@@ -32,4 +33,18 @@ export function notifyHtwSolved(id: number) {
   if (!isEmbedded() || !hasHtwSession()) return
 
   window.parent.postMessage({ type: 'javaquest:solved', version: 1, id }, '*')
+}
+
+export function notifyHtwAttempt(
+  id: number,
+  kind: HtwAttemptKind,
+  passed: number,
+  total: number,
+) {
+  if (!isEmbedded() || !hasHtwSession()) return
+
+  window.parent.postMessage(
+    { type: 'javaquest:attempt', version: 1, id, kind, passed, total },
+    '*',
+  )
 }

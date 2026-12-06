@@ -4,6 +4,8 @@ export interface USER_DATA_ALWAYS_KEEP_COMPATIBLE {
   solved: number[]
 }
 
+export type HtwAttemptKind = 'fail' | 'error'
+
 export interface CoreState {
   page: Page
   ui: Ui
