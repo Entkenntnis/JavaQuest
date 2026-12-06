@@ -47,14 +47,8 @@ export function Overview() {
         </h1>
         <div className="text-center mb-20 px-6">
           <p className="inline-block italic text-lg text-gray-700 bg-rose-50 border-2 border-dashed border-pink-200 rounded-3xl px-6 py-3 -rotate-1 shadow-sm">
-            Lernen wir gemeinsam, Ausdruck-für-Ausdruck! ♡
+            Eine etwas andere Einführung in Java
           </p>
-        </div>
-        <div className="mx-4 text-sm mt-28 -mb-12 border-2 border-purple-300 rounded-lg p-2">
-          Die Aufgaben sind ein freiwilliges Übungsangebot und dürfen in
-          beliebiger Reihenfolge bearbeitet werden. Springe zum Ende eines
-          Kapitels oder probiere andere Kapitel aus, wenn du dich mit den
-          Aufgaben sicher fühlst.
         </div>
         {chaptersData.map((chapter, i) => {
           return (

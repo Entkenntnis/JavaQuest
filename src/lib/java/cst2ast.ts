@@ -224,6 +224,13 @@ const radixPattern = {
   16: /^[0-9a-fA-F]+$/,
 }
 
+function integerOverflowMessage(isLong: boolean) {
+  if (isLong) {
+    return 'Ganzzahl zu groß: Der Wert überschreitet den Wertebereich von long (-9.223.372.036.854.775.808 bis 9.223.372.036.854.775.807).'
+  }
+  return 'Ganzzahl zu groß: Der Wert überschreitet den Wertebereich von int (-2.147.483.648 bis 2.147.483.647). Verwende für größere Werte ein long-Literal mit dem Suffix L.'
+}
+
 function parseIntegerLiteral(
   node: CstNode,
   minus: boolean = false,
@@ -270,10 +277,10 @@ function parseIntegerLiteral(
   if (radix == 10) {
     const decimalmaximum = minus ? 1n << BigInt(bits - 1) : signedMaximum
     if (magnitude > decimalmaximum) {
-      throw conversionError(node, 'Ganzzahl zu groß')
+      throw conversionError(node, integerOverflowMessage(isLong))
     }
   } else if (magnitude > unsignedMaximum) {
-    throw conversionError(node, 'Ganzzahl zu groß')
+    throw conversionError(node, integerOverflowMessage(isLong))
   }
 
   const signed = BigInt.asIntN(bits, minus ? -magnitude : magnitude)

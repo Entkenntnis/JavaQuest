@@ -5,7 +5,7 @@ import type { ChapterData } from '../state/types'
 export const chaptersData: ChapterData[] = [
   {
     title: 'Deine ersten Vergleiche',
-    quests: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    quests: [1, 2, 3, 4, 5, 6, 7, 9, 10],
     description: () => (
       <>
         <p>
@@ -29,7 +29,7 @@ export const chaptersData: ChapterData[] = [
   },
   {
     title: 'Logik, yeah!',
-    quests: [12, 13, 14, 15, 16, 17, 18, 19, 20],
+    quests: [12, 13, 15, 16, 18, 19, 20, 17, 14],
     description: () => (
       <>
         <p>

@@ -189,7 +189,7 @@ class Geheimnis {
     code: `
 class Museum {
     // Ermäßigung für unter 12 und ab 65
-    // Ausweis notwendig!
+    // Ausweis notwendig für beide Ermäßigungen!
     boolean istErmäßigt(boolean hatAusweis, int alter) {
         return ___placeholder___;
     }

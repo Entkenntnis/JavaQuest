@@ -1,5 +1,5 @@
 import type { QuestData } from '../../state/types'
-import { charEnv, doubleEnv, intEnv, longEnv } from './helpers'
+import { intEnv, longEnv } from './helpers'
 
 export const chapter01Quests: { [key: number]: QuestData } = {
   1: {
@@ -184,35 +184,6 @@ class Zahlenvergleich {
       },
     },
   },
-  8: {
-    id: 8,
-    title: 'Kompass',
-    code: `
-class Kompass {
-    // richtung ist ein Großbuchstabe
-    // wie 'N', 'O', 'S', 'W'
-    void istNorden(char richtung) {
-        if (___placeholder___) {
-            System.out.println("Hier geht es lang!");
-        } else {
-            System.out.println("Drehe dich weiter..."); 
-        }
-    }
-}
-    `.trim(),
-    checker: {
-      reference: "richtung == 'N'",
-      data: [78, 79, 83, 87, 110, 48],
-      params: ['richtung'],
-      driver(el, oracle) {
-        if (oracle(charEnv(['richtung', el]))) {
-          return 'Hier geht es lang!'
-        } else {
-          return 'Drehe dich weiter...'
-        }
-      },
-    },
-  },
   9: {
     id: 9,
     title: 'Guthaben',
@@ -281,32 +252,6 @@ class Billionär {
       driver(el, oracle) {
         if (oracle(longEnv(['vermögen', el]))) {
           return 'Billionär. Unsympathisch...'
-        }
-        return '<keine Ausgabe>'
-      },
-    },
-  },
-  11: {
-    id: 11,
-    title: 'Vier Gewinnt',
-    code: `
-class VierGewinnt {
-    // Du bestehst bis 4.0
-    void vierGewinnt(double note) {
-        boolean bestanden = ___placeholder___;
-        if (bestanden) {
-            System.out.println("Bestanden!");
-        }
-    }
-}
-    `.trim(),
-    checker: {
-      reference: 'note <= 4.0',
-      data: [1.0, 1.3, 2.0, 2.7, 3.0, 3.7, 4.0, 4.05, 4.3, 5.0, 6.0],
-      params: ['note'],
-      driver(el, oracle) {
-        if (oracle(doubleEnv(['note', el]))) {
-          return 'Bestanden!'
         }
         return '<keine Ausgabe>'
       },
