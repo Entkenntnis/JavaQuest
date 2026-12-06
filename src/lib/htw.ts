@@ -23,7 +23,7 @@ export function startHtwBridge(onInit: (ids: number[]) => void) {
   }
 
   window.addEventListener('message', handler)
-  window.parent.postMessage({ type: 'javaquest:ready', version: 1 })
+  window.parent.postMessage({ type: 'javaquest:ready', version: 1 }, '*')
 
   return () => window.removeEventListener('message', handler)
 }
@@ -31,5 +31,5 @@ export function startHtwBridge(onInit: (ids: number[]) => void) {
 export function notifyHtwSolved(id: number) {
   if (!isEmbedded() || !hasHtwSession()) return
 
-  window.parent.postMessage({ type: 'javaquest:solved', version: 1, id })
+  window.parent.postMessage({ type: 'javaquest:solved', version: 1, id }, '*')
 }
