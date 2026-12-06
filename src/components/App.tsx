@@ -6,7 +6,7 @@ import { Overview } from './pages/Overview'
 import { Test } from './pages/Test'
 import { Suite } from './pages/Suite'
 import { isEmbedded, startHtwBridge } from '../lib/htw'
-import { getUserData, hasHtwSession, setUserData } from '../lib/state/user-data'
+import { hasHtwSession, setUserData } from '../lib/state/user-data'
 
 export function App() {
   const core = useCreateCore()
